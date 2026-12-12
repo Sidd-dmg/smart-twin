@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+:root, .dark {
+  --bg: #06090f;
+  --bg2: #0b1019;
+  --bg3: #111827;
+  --panel: rgba(16, 22, 34, 0.72);
+  --panel-solid: #0f1521;
+  --line: rgba(148, 163, 184, 0.13);
+  --line2: rgba(148, 163, 184, 0.24);
+  --ink: #e8eef8;
+  --muted: #8794a8;
+  --faint: #4b5567;
+  --accent: #22d3ee;
+  --accent2: #818cf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+  --water: #38bdf8;
+  --heat: #fb923c;
+  --plan-floor: #0d131e;
+  --plan-wall: #cbd5e1;
+  --plan-wood: #1a1612;
+  --plan-tile: #121822;
+  --plan-stone: #14171c;
+  --plan-deck: #16130f;
+  --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+.light {
+  --bg: #eef2f7;
+  --bg2: #f7f9fc;
+  --bg3: #e5eaf2;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-solid: #ffffff;
+  --line: rgba(15, 23, 42, 0.09);
+  --line2: rgba(15, 23, 42, 0.18);
+  --ink: #0f172a;
+  --muted: #5b6678;
+  --faint: #a3adbd;
+  --accent: #0891b2;
+  --accent2: #6366f1;
+  --ok: #059669;
+  --warn: #d97706;
+  --bad: #e11d48;
+  --water: #0284c7;
+  --heat: #ea580c;
+  --plan-floor: #f8fafc;
+  --plan-wall: #1e293b;
+  --plan-wood: #efe6da;
+  --plan-tile: #e9eef5;
+  --plan-stone: #e7e5e2;
+  --plan-deck: #eadfcd;
+  --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.25);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-bg3: var(--bg3);
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-water: var(--water);
+  --color-heat: var(--heat);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01', 'tnum';
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.app-bg {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, color-mix(in oklab, var(--accent2) 8%, transparent), transparent 60%),
+    var(--bg);
+}
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow);
+}
+.hairline { border-color: var(--line); }
+.tnum { font-variant-numeric: tabular-nums; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+
+input[type='range'] { accent-color: var(--accent); }
+.range { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; background: var(--line2); outline: none; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 3px solid var(--accent); cursor: pointer; box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent); }
+.range::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 3px solid var(--accent); cursor: pointer; }
+
+/* ── animations ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes dashRev { to { stroke-dashoffset: 40; } }
+@keyframes ping { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes pulseSoft { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes wave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: translateY(-14px); opacity: 0; } }
+@keyframes walk { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes walk2 { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes flicker { 0%, 100% { opacity: 0.85; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.15); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+.flow-dash { stroke-dasharray: 6 14; animation: dash 0.9s linear infinite; }
+.flow-dash-slow { stroke-dasharray: 4 10; animation: dash 1.6s linear infinite; }
+.ping { transform-box: fill-box; transform-origin: center; animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) forwards; }
+.ping-loop { transform-box: fill-box; transform-origin: center; animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin linear infinite; }
+.blink { animation: blink 1s ease-in-out infinite; }
+.pulse-soft { animation: pulseSoft 2.2s ease-in-out infinite; }
+.leg-a { transform-box: fill-box; transform-origin: top center; animation: walk 0.55s ease-in-out infinite; }
+.leg-b { transform-box: fill-box; transform-origin: top center; animation: walk2 0.55s ease-in-out infinite; }
+.steam { animation: rise 1.6s ease-out infinite; }
+.flame { transform-box: fill-box; transform-origin: bottom center; animation: flicker 0.35s ease-in-out infinite; }
+
+.react-flow { --xy-background-color: transparent; }
+.react-flow__edge-path { stroke-width: 2; }
+.react-flow__handle { width: 10px; height: 10px; border: 2px solid var(--panel-solid); }
+.react-flow__controls { box-shadow: none; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.react-flow__controls-button { background: var(--panel-solid); border-bottom: 1px solid var(--line); fill: var(--ink); }
+.react-flow__controls-button svg { fill: var(--ink); }
+.react-flow__minimap { background: var(--panel-solid); border: 1px solid var(--line); border-radius: 10px; }
+
+.recharts-cartesian-grid line { stroke: var(--line); }
+.recharts-text { fill: var(--muted); font-size: 11px; }
+.recharts-tooltip-cursor { fill: color-mix(in oklab, var(--accent) 6%, transparent); }
